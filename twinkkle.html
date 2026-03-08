@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Someone Special ❤️</title>
+
+<style>
+
+body{
+font-family:"Comic Sans MS";
+background:linear-gradient(135deg,#ffd6ec,#fff0f7);
+text-align:center;
+padding:40px;
+margin:0;
+}
+
+h1{
+color:#ff1493;
+font-size:45px;
+margin-bottom:10px;
+}
+
+p{
+font-size:18px;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+background:#ff4da6;
+border:none;
+border-radius:25px;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#ff1a8c;
+}
+
+#sticker{
+width:200px;
+margin-top:20px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+.randomMsg{
+position:absolute;
+background:white;
+padding:10px 15px;
+border-radius:15px;
+box-shadow:0 0 10px pink;
+font-size:16px;
+}
+
+#final{
+display:none;
+margin-top:40px;
+}
+
+.herphoto{
+width:260px;
+border-radius:20px;
+box-shadow:0 0 20px pink;
+margin-top:20px;
+}
+
+.message{
+background:white;
+padding:25px;
+border-radius:20px;
+max-width:650px;
+margin:auto;
+margin-top:25px;
+box-shadow:0 0 20px #ffcce6;
+font-size:18px;
+line-height:1.6;
+}
+
+audio{
+margin-top:20px;
+}
+
+.heart{
+position:fixed;
+font-size:25px;
+color:red;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+
+<h1>Click the button </h1>
+
+<p>Keep clicking... something special might appear 💌</p>
+
+<img id="sticker" src="bear.png">
+
+<br>
+
+<button onclick="clickMe()">Click ❤️</button>
+
+</div>
+
+
+<div id="final">
+
+<h1>Happy birthday Chota Bheem 💖</h1>
+
+<img class="herphoto" src="herphoto.jpg">
+
+<div class="message">
+
+<p>
+Twin
+
+
+Happiest birthday dear twinkle aaj ka tera din achha jaye ✨ you are the strongest women i have ever seen ese hi humesha raho kisike jhase me jaldi na aana aa bhi jao toh thoda sambhal ke rehna ho gayi 21 ki but aadatien abhi hi bachho wali he he kya hi kar sakte avaj hi esi he 😓 ( bachho wali )
+Apni pronuncation ko sudharo 😭 स ni श hota he 😭😭 but thats sound cute though 😓 or important baat pyar vyar ke chakkar me mat gir jana filhal ke liye padhai pe dhyan do apne aap ko akela feel mat karo bahar ghumo naye dost banao unhi ke sath maje karo ghar pe pade na raho clg jao clasees shuru karo 😓 baki you are so strong ✨ bhale humari pehle jesi baat ni hoti fir bhi i am here you are too sweet when it comes too love but always fails after putting everything into it toh iske liye kabhi apne aap blame na kariyo you are so sweet okay baki aaj ka apna din enjoy karna mood kharab mat kar lena ghar me har cheez ka dhyan rakhna papa mummy okay or jyada se jyada try karo pehele wali twinkle ko wapis lane ka bhale hi possible na ho phir bhi 😭😭bak bak moj masti or ek baat thi meri batien kisi or ko bataya na kar jese birthday wale din tune ye baat aman ko batayi thi choro batane tak thik tha pr gc me kaha birthday ki baat na karo prashant ne jo sunaya tha han me manta hu mene sunaya tha but humne aapse mafi mangi thi us cheez ke liye ✨ khair choriye aaj ka din enjoy kariyega 😭💕 happy birthday sada suhagan raho 😓🤚 aapka din shub jaye ,aap ese hi din b din sundar banti jaye ,or khush raha kare , kisi ki nazar na lage thuu thuu thuu ✨❤️
+</p>
+
+</div>
+
+<h3>Your Song 🎵</h3>
+
+<audio controls autoplay>
+<source src="hersong.mp3">
+</audio>
+
+</div>
+
+
+<script>
+
+let count=0;
+
+let messages=[
+"ek baar or  🥺",
+"Hehe not yet ❤️",
+"Bas thoda or  🧸",
+"Almost there 💌",
+"Just one more maybe 👀"
+];
+
+function clickMe(){
+
+count++;
+
+let msg=document.createElement("div");
+msg.className="randomMsg";
+msg.innerText=messages[Math.floor(Math.random()*messages.length)];
+
+msg.style.left=Math.random()*80+"vw";
+msg.style.top=Math.random()*80+"vh";
+
+document.body.appendChild(msg);
+
+setTimeout(()=>{
+msg.remove();
+},2000);
+
+if(count>=8){   // final reveal after 8 clicks
+
+document.getElementById("intro").style.display="none";
+document.getElementById("final").style.display="block";
+
+}
+
+}
+
+function hearts(){
+
+let h=document.createElement("div");
+h.innerHTML="❤️";
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),6000);
+
+}
+
+setInterval(hearts,700);
+
+</script>
+
+</body>
+</html>
